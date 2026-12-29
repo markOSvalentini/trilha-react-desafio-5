@@ -1,19 +1,39 @@
-import { api } from '../services/api'
+import rehypePrism from '@mapbox/rehype-prism';
+import { serialize } from 'next-mdx-remote/serialize';
+import remarkGfm from 'remark-gfm';
+
+import mockPosts from '../data/mock-posts.json';
+import { api } from '../services/api';
 
 export const getPosts = async () => {
-    const {data} = await api.get('/posts'); 
+  if (!api) return mockPosts;
 
-    if(data){
-        return data;
-    }
+  const { data } = await api.get('/posts', {
+    params: { order: 'created_at.desc' },
+  });
 
-    return []
-}
+  return data ?? [];
+};
+
+const findPost = async (id) => {
+  if (!api) return mockPosts.find((post) => String(post.id) === id);
+
+  const { data } = await api.get('/posts', { params: { id: `eq.${id}` } });
+
+  return data?.[0];
+};
 
 export const getPostBySlug = async (id) => {
+  const post = await findPost(id);
 
-    //TODO: BUSCAR UM POST EM ESPECIFICO.
-    //const {data} = await api.get(`/post?id=eq.${id}`)
+  if (!post) return null;
 
-    return {}
-}
+  const source = await serialize(post.body ?? '', {
+    mdxOptions: {
+      remarkPlugins: [remarkGfm],
+      rehypePlugins: [rehypePrism],
+    },
+  });
+
+  return { ...post, source };
+};

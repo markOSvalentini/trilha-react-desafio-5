@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "title": "Primeiros passos com Next.js",
+    "description": "Rotas baseadas em arquivos e renderização no servidor.",
+    "created_at": "2022-08-11T13:00:00Z",
+    "body": "## Rotas por arquivos\n\nNo Next.js, cada arquivo em `pages/` vira uma rota. O arquivo `pages/posts/[id].js` atende qualquer endereço como `/posts/1`.\n\n## Renderização no servidor\n\nA função `getServerSideProps` roda **no servidor** a cada requisição:\n\n```js\nexport async function getServerSideProps() {\n  const posts = await getPosts();\n  return { props: { posts } };\n}\n```\n\nLeia mais na [documentação do Next.js](https://nextjs.org/docs)."
+  },
+  {
+    "id": 2,
+    "title": "Estilizando com Tailwind CSS",
+    "description": "Classes utilitárias e tema escuro.",
+    "created_at": "2022-08-10T13:00:00Z",
+    "body": "## Classes utilitárias\n\nCom Tailwind, o estilo fica direto no `className`.\n\n| Classe | Efeito |\n| --- | --- |\n| `text-center` | centraliza o texto |\n| `mb-4` | margem inferior |\n\n> O prefixo `dark:` aplica a classe apenas no tema escuro."
+  },
+  {
+    "id": 3,
+    "title": "Consumindo uma API com Axios",
+    "description": "Criando uma instância reutilizável.",
+    "created_at": "2022-08-09T13:00:00Z",
+    "body": "## Instância do Axios\n\nUma instância guarda a URL base e os cabeçalhos:\n\n```js\nconst api = axios.create({ baseURL: 'https://exemplo.com/api' });\nconst { data } = await api.get('/posts');\n```"
+  }
+]
